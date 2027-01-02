@@ -283,7 +283,7 @@ jobs:
 
           if ($env:RELEASE_URL -ne 'https://example.com/release') { throw 'Wrong release URL output.' }
           if ($env:RELEASE_TAG -ne 'v1.1.0' -or $env:NEWEST_TAG -ne 'v1.10.0') { throw "Wrong release tags: $env:RELEASE_TAG, $env:NEWEST_TAG" }
-          $expected = 'release', 'create', '--repo', $env:GITHUB_REPOSITORY, '--generate-notes', '--target', $env:GITHUB_SHA, '--draft', '--title', 'Test release', '--notes-file', (Join-Path $env:RUNNER_TEMP 'release-notes.md'), '--', 'v1.1.0', $env:RELEASE_PATH, $env:RELEASE_7Z_PATH, (Join-Path $env:GITHUB_WORKSPACE 'input' 'root.txt')
+          $expected = 'release', 'create', '--repo', $env:GITHUB_REPOSITORY, '--generate-notes', '--target', $env:GITHUB_SHA, '--draft', '--title', 'Test release', '--notes-file', (Join-Path $env:RUNNER_TEMP 'release-notes.md'), '--', 'v1.1.0', $env:RELEASE_7Z_PATH, $env:RELEASE_PATH, (Join-Path $env:GITHUB_WORKSPACE 'input' 'root.txt')
           $actual = @(Get-Content output/gh-v1.1.0.txt)
           if (($actual -join "`n") -cne ($expected -join "`n")) { throw "Unexpected gh arguments: $($actual -join ' ')" }
           $prereleases = [ordered] @{ 'v1.0.0-rc.1' = $true; 'v1.0.0-rc.2' = $false; 'v1.10.0' = $false }

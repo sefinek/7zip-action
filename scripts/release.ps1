@@ -47,6 +47,7 @@ $title = ([string] $env:INPUT_TITLE).Trim()
 if ($title) { $options += '--title', $title }
 
 $files = @(@($env:ARCHIVE_PATH, $env:ARCHIVE_7Z_PATH) + @(Get-Lines $env:INPUT_FILES) | Where-Object { $_ } | ForEach-Object { Resolve-File $_ } | Select-Object -Unique)
+$files = @([Linq.Enumerable]::OrderBy([string[]] $files, [Func[string, string]] { Split-Path $args[0] -Leaf }, [StringComparer]::OrdinalIgnoreCase))
 
 $notes = @()
 $banner = ([string] $env:INPUT_BANNER).Trim()
