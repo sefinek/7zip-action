@@ -1,3 +1,6 @@
 * text=auto eol=lf
+
+*.exe binary
+
 bin/*/* binary
 licenses/* -text
